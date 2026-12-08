@@ -98,19 +98,7 @@ button{font:inherit;color:inherit}
 .header.is-quiet .actions-wrap{opacity:0;visibility:hidden;transform:translateY(-8px)}
 .actions{--glass-radius:18px;display:flex;flex-direction:column;gap:.35rem;padding:.4rem}
 .actions .act{width:100%;min-height:34px}
-.flow{display:flex;flex-direction:column;justify-content:space-around;align-items:flex-end;padding:.2rem 0}
-.flow__row{display:inline-flex;align-items:center;gap:.2rem;transform:rotate(-3deg)}
-.flow__row--low{margin-right:.4rem;transform:rotate(2deg)}
-.flow__text{font:700 1.3rem/1 var(--font-hand);color:var(--jac);white-space:nowrap}
-.flow svg{width:46px;height:18px;overflow:visible}
-.flow path{fill:none;stroke:var(--jac);stroke-width:2.2px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
-.js .flow__text{opacity:0;animation:flow-write .6s var(--d) var(--ease-out) forwards}
-.js .flow path{stroke-dashoffset:1px;animation:flow-draw .6s calc(var(--d) + .45s) var(--ease-out) forwards}
-@keyframes flow-write{0%{opacity:0;transform:translate(-8px)}to{opacity:1;transform:none}}
-@keyframes flow-draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.js .flow__text,.js .flow path{opacity:1;stroke-dashoffset:0;animation:none}}
 @media (max-width:1240px){.rail li{width:1.9rem}.rail__txt{display:none}.rail a{padding:.3rem}}
-@media (max-width:1100px){.flow{display:none}}
 @media (max-width:860px){
   .header{padding:.55rem .6rem 0}
   .bar{flex:auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"where theme quick" "rail rail rail";gap:.35rem .6rem;padding:.55rem .55rem .55rem .9rem}
@@ -205,30 +193,10 @@ button{font:inherit;color:inherit}
 @keyframes cue-bob{0%,to{opacity:.55;transform:translateY(-4px)}50%{opacity:1;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.cue__flow,.cue__arrow{animation:none}}
 
-/* work path: stack, hint, stops + their brief */
-.stack{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.1rem;max-width:34rem;margin:1.35rem 0 0}
-.stack dt{font:500 var(--label)/1.75 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--jac)}
-.stack dd{margin:0;font-weight:550;font-size:.98rem;line-height:1.45;color:var(--ink)}
-.stack dd span+span:before{content:"·";margin:0 .45em;color:var(--ink-mute);font-weight:400}
-.hint{margin-top:1.3rem;font:700 1.4rem/1.15 var(--font-hand);color:var(--jac)}
-.hint--tap{display:none}
-@media (hover:none){.hint--hover{display:none}.hint--tap{display:inline}}
-.stop{cursor:pointer;outline:none}
-.stop:focus-visible .hit{stroke:var(--jac);stroke-width:2px;stroke-dasharray:6 7}
-.ink [data-badge]{transition:stroke .2s,fill .2s}
-.ink [data-badge].is-on{stroke:var(--jac);fill:var(--jac-soft)}
+/* work path: the AdaKD paper tag */
 .paper-link{cursor:pointer}
 .ink .paper-link__pill{stroke-width:1.5px;transition:fill .2s}
 .paper-link:hover .paper-link__pill,.paper-link:focus-visible .paper-link__pill{fill:var(--paper)}
-.role-tip{--sketch-width:2px;--sketch-shadow:var(--card-shadow);--sketch-radius:18px 14px 19px 13px;position:absolute;left:0;top:0;z-index:4;width:min(330px,calc(100% - 1.5rem));padding:1rem 1.15rem 1.1rem;font-size:.9rem;line-height:1.5;color:var(--ink-2);opacity:0;transform:translateY(6px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);pointer-events:none}
-.role-tip.is-on{opacity:1;transform:none;pointer-events:auto}
-.role-tip__when{font:500 .6875rem/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
-.role-tip__name{margin-top:.3rem;font:650 1.2rem/1.15 var(--font-display);letter-spacing:-.025em;color:var(--ink)}
-.role-tip__role{margin-top:.1rem;font:700 1.15rem/1.2 var(--font-hand);color:var(--jac)}
-.role-tip__body{margin-top:.5rem}
-.role-tip__body a{color:var(--jac);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
-.role-tip__tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem}
-.role-tip__tags span{padding:.28rem .5rem;border-radius:999px;font:500 .7rem/1 var(--font-mono);box-shadow:inset 0 0 0 1.25px var(--rule);color:var(--ink-2)}
 
 /* key work: two stories, one after the other */
 .kw{display:grid;margin-top:.7rem}
@@ -241,7 +209,7 @@ button{font:inherit;color:inherit}
 .kw__where a{color:var(--ink-2);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--jac)}
 .kw__where a:hover{color:var(--jac)}
 .kw .btns{margin-top:1.1rem}
-@media (max-width:860px){.kw .facts,#path .body{display:none}.stack{margin-top:.9rem}.hint{margin-top:.8rem;font-size:1.25rem}}
+@media (max-width:860px){.kw .facts{display:none}}
 .kw .title{margin-top:.7rem}
 
 /* pencil */
@@ -265,7 +233,7 @@ button{font:inherit;color:inherit}
 }
 @media (max-width:860px) and (max-height:760px){.scene .body{display:none}}
 
-/* ================= finale + ask ================= */
+/* ================= finale ================= */
 .finale{position:relative;padding:7rem clamp(1rem,5vw,5rem) 4.5rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2rem;align-items:start}
 .finale__copy{max-width:38rem}
 .finale__art{position:relative;min-height:24rem}
@@ -274,58 +242,7 @@ button{font:inherit;color:inherit}
 .plane .body{fill:var(--paper);stroke:var(--ink);stroke-width:3px;stroke-linejoin:round;filter:url(#ink-rough)}
 .plane .fold{fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;filter:url(#ink-rough)}
 .js .plane .trail{animation:cue-flow 1.6s linear infinite}
-.plane__bubble{position:absolute;right:4%;top:0;padding:.85rem 1.35rem;border:0;border-radius:22px 18px 24px 6px;background:var(--jac);color:var(--on-jac);font:700 1.45rem/1 var(--font-hand);cursor:pointer;box-shadow:0 14px 30px -16px var(--jac);transform:rotate(-3deg);transition:transform .3s var(--ease-out)}
-.plane__bubble:hover{transform:rotate(-1deg) translateY(-3px)}
-.ask{position:relative;margin-top:1.6rem;padding:1rem;max-width:36rem;background:var(--paper);border-radius:18px 14px 20px 13px;box-shadow:inset 0 0 0 2.5px var(--ink),6px 8px 0 -2px var(--jac-soft)}
-.ask__title{font:700 1.7rem/1 var(--font-hand);color:var(--jac)}
-.ask__sub{margin-top:.2rem;font:500 .66rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
-.ask__log{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem;max-height:17rem;overflow-y:auto;scroll-behavior:smooth}
-.ask-msg{max-width:92%;padding:.6rem .8rem;border-radius:12px 12px 12px 4px;font-size:.9rem;line-height:1.5;color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--rule);animation:ask-in .3s var(--ease-out)}
-.ask-msg a{color:var(--jac);text-decoration:underline;text-underline-offset:2px}
-.ask-msg--me{align-self:flex-end;border-radius:12px 12px 4px 12px;background:var(--jac-soft);color:var(--jac);box-shadow:none}
-.ask-msg--typing{display:inline-flex;gap:.3rem;padding:.75rem .85rem}
-.ask-msg--typing span{width:6px;height:6px;border-radius:50%;background:var(--ink-mute);animation:ask-dot 1s infinite}
-.ask-msg--typing span:nth-child(2){animation-delay:.15s}
-.ask-msg--typing span:nth-child(3){animation-delay:.3s}
-@keyframes ask-in{0%{opacity:0;transform:translateY(6px)}}
-@keyframes ask-dot{50%{opacity:.4;transform:translateY(-4px)}}
-.ask__chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
-.ask__chip{padding:.45rem .7rem;border:0;border-radius:10px 8px 11px 8px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--rule);font:500 .8rem/1.2 var(--font-body);color:var(--ink-2);cursor:pointer;transition:box-shadow .2s,color .2s}
-.ask__chip:hover{box-shadow:inset 0 0 0 1.5px var(--jac);color:var(--jac)}
-.ask__form{display:flex;gap:.45rem;margin-top:.8rem}
-.ask__input{flex:1;min-width:0;height:44px;padding:0 .85rem;border:0;border-radius:12px 10px 13px 9px;background:var(--paper-2);box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink);font:400 .92rem var(--font-body)}
-.ask__input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--jac)}
-.ask__send{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--jac);color:var(--on-jac);cursor:pointer;transition:transform .2s var(--ease-out)}
-.ask__send:hover{transform:translateY(-2px)}
-.ask__send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.ask-msg,.ask-msg--typing span{animation:none}}
-.askdock{position:fixed;right:var(--gutter);bottom:1.25rem;z-index:25;pointer-events:none}
-.askdock__bubble{display:block;width:126px;height:80px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;transform:rotate(-4deg);transition:transform .35s var(--ease-out),opacity .3s,visibility 0s}
-.askdock__bubble:hover,.askdock__bubble:focus-visible{transform:rotate(-1deg) translateY(-3px)}
-.askdock__bubble:focus-visible{outline:2px solid var(--jac);outline-offset:4px;border-radius:18px}
-.askdock__bubble svg{width:100%;height:100%;overflow:visible}
-.askdock__shape{fill:var(--paper);stroke:var(--ink);stroke-width:2.4px;stroke-linejoin:round;stroke-dasharray:1;filter:drop-shadow(0 6px 10px #0000001f)}
-.askdock__text{font:700 25px var(--font-hand);fill:var(--jac)}
-.askdock__under{fill:none;stroke:var(--jac);stroke-width:2.2px;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1px;transition:stroke-dashoffset .35s var(--ease-out)}
-.askdock__bubble:hover .askdock__under,.askdock__bubble:focus-visible .askdock__under{stroke-dashoffset:0}
-.js .askdock__shape{stroke-dashoffset:1px;fill-opacity:0;animation:askdock-draw .9s 1.4s var(--ease-out) forwards,askdock-fill .4s 2.1s forwards}
-.js .askdock__text{opacity:0;animation:askdock-fill .4s 2.2s forwards}
-@keyframes askdock-draw{to{stroke-dashoffset:0}}
-@keyframes askdock-fill{to{fill-opacity:1;opacity:1}}
-.askdock.is-open .askdock__bubble,.askdock.is-away .askdock__bubble{opacity:0;visibility:hidden;transform:rotate(-4deg) translateY(12px) scale(.9);transition:transform .35s var(--ease-out),opacity .3s,visibility 0s .3s}
-.askdock__panel{position:absolute;right:0;bottom:0;width:min(24rem,calc(100vw - 2*var(--gutter)));pointer-events:auto;transform-origin:90% 100%;animation:askdock-open .38s var(--ease-out)}
-.askdock__panel[hidden]{display:none}
-.askdock__panel .ask{margin:0;max-width:none;padding:.9rem;transform:rotate(-.6deg);box-shadow:inset 0 0 0 2.5px var(--ink),6px 8px 0 -2px var(--jac-soft),0 24px 60px -28px #0006}
-.askdock__panel .ask__log{max-height:min(17rem,40svh)}
-.askdock__close{position:absolute;top:.75rem;right:.75rem;z-index:1;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;transition:background-color .2s,color .2s}
-.askdock__close:hover{background:var(--jac-soft);color:var(--jac)}
-.askdock__close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-@keyframes askdock-open{0%{opacity:0;transform:translateY(14px) rotate(3deg) scale(.86)}}
-@media (prefers-reduced-motion:reduce){.js .askdock__shape,.js .askdock__text{stroke-dashoffset:0;fill-opacity:1;opacity:1;animation:none}.askdock__panel{animation:none}}
 @media (max-width:860px){
-  .askdock{right:.75rem;bottom:.75rem}
-  .askdock__bubble{width:100px;height:64px}
-  .askdock__panel{position:fixed;left:.6rem;right:.6rem;bottom:.75rem;width:auto}
   .finale{grid-template-columns:1fr;padding-top:5.5rem}
   .finale__art{display:none}
 }
@@ -388,10 +305,6 @@ button{font:inherit;color:inherit}
   </div>
 
   <div class="actions-wrap">
-    <div class="flow" aria-hidden="true">
-      <span class="flow__row" style="--d:.3s"><span class="flow__text">say hi</span><svg viewBox="0 0 64 24"><path d="M2 14 C 18 4, 40 4, 58 12 M50 6 L59 12 L51 18" pathLength="1"/></svg></span>
-      <span class="flow__row flow__row--low" style="--d:1s"><span class="flow__text">or see my models</span><svg viewBox="0 0 64 24"><path d="M2 8 C 20 18, 40 18, 58 10 M49 6 L59 10 L52 18" pathLength="1"/></svg></span>
-    </div>
     <div class="actions glass">
       <a class="act act--solid act--sm" href="https://x.com/RakshithRRao" target="_blank" rel="noopener"><svg class="act__icon" aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
       <a class="act act--outline act--sm" href="https://www.linkedin.com/in/12rakshith-rao/" target="_blank" rel="noopener"><svg class="act__icon" viewBox="0 0 24 24" aria-hidden="true"><rect class="act__paper" x="3" y="3" width="18" height="18" rx="4"/><path class="act__line" d="M8 10.6V17M12 17v-6.4M12 13.5c0-1.9 1.1-2.9 2.55-2.9S17 11.5 17 13.5V17"/><circle class="act__dot" cx="8" cy="7.7" r="1.25"/></svg><span>LinkedIn</span></a>
@@ -408,7 +321,7 @@ button{font:inherit;color:inherit}
     <div class="scene__copy">
       <p class="label reveal">Engineer · Model Builder · Deep Diver</p>
       <h1 class="title title--h1 reveal">Rakshith<br>R Rao</h1>
-      <p class="body reveal">I build language and speech models: pretraining them, squeezing them, fine-tuning them and teaching them with RL. Right now I’m building ResonatorLM at Axionic Labs. Scroll and I’ll draw you what I’ve made.</p>
+      <p class="body reveal">I work with AI models end to end: I pretrain them, fine-tune them, quantize them and deploy them, with whatever tools the job calls for. Right now I’m building ResonatorLM at Axionic Labs. Away from models, I’m hooked on theoretical physics and astronomy.</p>
       <div class="btns reveal">
         <a class="act act--solid" href="https://x.com/RakshithRRao" target="_blank" rel="noopener"><svg class="act__icon" aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
         <a class="act act--outline" href="https://www.linkedin.com/in/12rakshith-rao/" target="_blank" rel="noopener"><svg class="act__icon" viewBox="0 0 24 24" aria-hidden="true"><rect class="act__paper" x="3" y="3" width="18" height="18" rx="4"/><path class="act__line" d="M8 10.6V17M12 17v-6.4M12 13.5c0-1.9 1.1-2.9 2.55-2.9S17 11.5 17 13.5V17"/><circle class="act__dot" cx="8" cy="7.7" r="1.25"/></svg><span>LinkedIn</span></a>
@@ -424,12 +337,12 @@ button{font:inherit;color:inherit}
         <g filter="url(#ink-rough)"><rect class="is-thin" x="672" y="202" width="276" height="276" rx="3"/></g>
         <rect class="tape" x="772" y="164" width="76" height="30" rx="3"/>
         <!-- once you scroll, the pencil comes up and draws the line onward -->
-        <path class="is-accent" data-draw="0.04,1" d="M810 542 C810 620 740 650 740 730 S760 1000 760 1400"/>
+        <path class="is-accent" data-draw="0.04,1" d="M810 542 C810 610 760 610 760 680 V1400"/>
       </g>
       <g class="cue" data-show="0" aria-hidden="true">
-        <path class="cue__flow" d="M810 542 C810 620 740 650 740 730 S760 1000 760 1400"/>
-        <g transform="translate(743 656)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
-        <text class="cue__label" x="774" y="686">keep scrolling</text>
+        <path class="cue__flow" d="M810 542 C810 610 760 610 760 680 V1400"/>
+        <g transform="translate(760 712)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
+        <text class="cue__label" x="790" y="740">keep scrolling</text>
       </g>
     </svg>
   </div>
@@ -441,29 +354,23 @@ button{font:inherit;color:inherit}
     <div class="scene__copy">
       <p class="label reveal"><b>01</b> The path so far</p>
       <h2 class="title title--h2 reveal">My work <span class="accent">path.</span></h2>
-      <p class="body reveal">I’ve taken models all the way from random weights to production, and I’m at home anywhere along that line.</p>
-      <dl class="stack reveal">
-        <dt>Built</dt><dd><span>pretrained from scratch</span><span>fine-tuned</span><span>run in production</span></dd>
-        <dt>Across</dt><dd><span>text</span><span>vision</span><span>speech</span></dd>
-        <dt>At scale</dt><dd><span>multi-node training</span><span>quantization</span><span>distillation</span><span>RL</span></dd>
-      </dl>
-      <p class="hint reveal"><span class="hint--hover">Hover any stop to see what I did there.</span><span class="hint--tap">Tap any stop to see what I did there.</span></p>
+      <p class="body reveal">From random weights all the way to production. Next up, I’m only interested in seed and pre-seed startups.</p>
     </div>
-    <svg class="scene__art" data-scene-art viewBox="0 0 1200 800" data-vb-desktop="0 0 1200 800" data-vb-mobile="500 150 700 600" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A winding path with six stops: Aryma Labs 2021, Deloitte USI 2022, DYSL-AI and IISc 2023, India Speaks Research Labs 2024, LatentForce.ai 2025 and Axionic Labs now. Hover, tap or focus a stop for what I did there.">
+    <svg class="scene__art" data-scene-art viewBox="0 0 1200 800" data-vb-desktop="0 0 1200 800" data-vb-mobile="500 150 700 600" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A winding path with six stops: Aryma Labs 2021, Deloitte USI 2022, DYSL-AI and IISc 2023, India Speaks Research Labs 2024, LatentForce.ai 2025 and Axionic Labs now. The DYSL-AI stop links to the AdaKD paper.">
       <g class="ink" transform="translate(0 40)">
-        <path class="is-accent" data-draw="0,0.06" d="M760 -440 C760 -150 620 0 620 132"/>
+        <path class="is-accent" data-draw="0,0.06" d="M760 -440 V-40 C760 50 620 50 620 132"/>
         <g filter="url(#ink-rough)">
-          <path class="fill-paper" data-badge="aryma" data-draw="0.06,0.12" d="M582 232 V170 A38 38 0 0 1 658 170 V232 Z"/>
+          <path class="fill-paper" data-draw="0.06,0.12" d="M582 232 V170 A38 38 0 0 1 658 170 V232 Z"/>
           <path data-draw="0.14,0.19" d="M658 232 H812"/>
-          <path class="fill-paper" data-badge="deloitte" data-draw="0.19,0.25" d="M812 232 V170 A38 38 0 0 1 888 170 V232 Z"/>
+          <path class="fill-paper" data-draw="0.19,0.25" d="M812 232 V170 A38 38 0 0 1 888 170 V232 Z"/>
           <path data-draw="0.27,0.32" d="M888 232 H1042"/>
-          <path class="fill-paper" data-badge="dysl" data-draw="0.32,0.38" d="M1042 232 V170 A38 38 0 0 1 1118 170 V232 Z"/>
+          <path class="fill-paper" data-draw="0.32,0.38" d="M1042 232 V170 A38 38 0 0 1 1118 170 V232 Z"/>
           <path data-draw="0.4,0.47" d="M1118 232 C1196 232 1196 472 1118 472"/>
-          <path class="fill-paper" data-badge="isrl" data-draw="0.47,0.53" d="M1042 472 V410 A38 38 0 0 1 1118 410 V472 Z"/>
+          <path class="fill-paper" data-draw="0.47,0.53" d="M1042 472 V410 A38 38 0 0 1 1118 410 V472 Z"/>
           <path data-draw="0.55,0.6" d="M1042 472 H888"/>
-          <path class="fill-paper" data-badge="lf" data-draw="0.6,0.66" d="M812 472 V410 A38 38 0 0 1 888 410 V472 Z"/>
+          <path class="fill-paper" data-draw="0.6,0.66" d="M812 472 V410 A38 38 0 0 1 888 410 V472 Z"/>
           <path data-draw="0.68,0.73" d="M812 472 H658"/>
-          <path class="fill-soft is-accent ff" data-badge="axionic" data-draw="0.73,0.79" d="M582 472 V410 A38 38 0 0 1 658 410 V472 Z"/>
+          <path class="fill-soft is-accent ff" data-draw="0.73,0.79" d="M582 472 V410 A38 38 0 0 1 658 410 V472 Z"/>
         </g>
         <!-- years -->
         <text class="hand" data-show="0.1" x="620" y="168" text-anchor="middle" font-size="22">2021</text>
@@ -502,24 +409,16 @@ button{font:inherit;color:inherit}
         <text class="disp" data-show="0.8" x="620" y="504" text-anchor="middle" font-size="17">Axionic Labs</text>
         <text class="mono mono--sm mono--accent" data-show="0.81" x="620" y="524" text-anchor="middle">MTS, AI · now</text>
         <!-- after Axionic, the line just heads down to the next chapter -->
-        <path class="is-accent" data-draw="0.84,1" d="M582 472 C520 472 516 560 600 610 S760 700 760 860 S760 1100 760 1500"/>
-        <!-- stops you can hover, tap or focus -->
-        <g class="stop" data-role="aryma" tabindex="0" role="button" aria-describedby="role-tip" aria-label="Aryma Labs, 2021"><rect class="hit" x="522" y="128" width="196" height="166" rx="16"/></g>
-        <g class="stop" data-role="deloitte" tabindex="0" role="button" aria-describedby="role-tip" aria-label="Deloitte USI, 2022"><rect class="hit" x="752" y="128" width="196" height="166" rx="16"/></g>
-        <g class="stop" data-role="dysl" tabindex="0" role="button" aria-describedby="role-tip" aria-label="DYSL-AI × IISc, 2023, with the AdaKD paper"><rect class="hit" x="982" y="128" width="196" height="200" rx="16"/>
-          <a class="paper-link" href="https://arxiv.org/abs/2405.08019" target="_blank" rel="noopener" data-show="0.41"><rect class="fill-soft is-accent paper-link__pill" x="1018" y="294" width="124" height="26" rx="13"/><text class="mono mono--sm mono--accent" x="1080" y="311" text-anchor="middle">paper · AdaKD ↗</text></a>
-        </g>
-        <g class="stop" data-role="isrl" tabindex="0" role="button" aria-describedby="role-tip" aria-label="India Speaks Research Labs, 2024"><rect class="hit" x="972" y="368" width="216" height="166" rx="16"/></g>
-        <g class="stop" data-role="lf" tabindex="0" role="button" aria-describedby="role-tip" aria-label="LatentForce.ai, 2025"><rect class="hit" x="752" y="368" width="196" height="166" rx="16"/></g>
-        <g class="stop" data-role="axionic" tabindex="0" role="button" aria-describedby="role-tip" aria-label="Axionic Labs, now"><rect class="hit" x="522" y="368" width="196" height="166" rx="16"/></g>
+        <path class="is-accent" data-draw="0.84,1" d="M582 472 C500 472 500 570 610 585 C710 598 760 600 760 655 V1500"/>
+        <!-- the paper, on the stop where it happened -->
+        <a class="paper-link" href="https://arxiv.org/abs/2405.08019" target="_blank" rel="noopener" data-show="0.41"><rect class="fill-soft is-accent paper-link__pill" x="1018" y="294" width="124" height="26" rx="13"/><text class="mono mono--sm mono--accent" x="1080" y="311" text-anchor="middle">paper · AdaKD ↗</text></a>
       </g>
       <g class="cue" data-show="0.97" aria-hidden="true" transform="translate(0 40)">
-        <path class="cue__flow" d="M582 472 C520 472 516 560 600 610 S760 700 760 860 S760 1100 760 1500"/>
-        <g transform="translate(711 688)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
-        <text class="cue__label" x="686" y="716" text-anchor="end">keep scrolling</text>
+        <path class="cue__flow" d="M582 472 C500 472 500 570 610 585 C710 598 760 600 760 655 V1500"/>
+        <g transform="translate(760 688)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
+        <text class="cue__label" x="735" y="716" text-anchor="end">keep scrolling</text>
       </g>
     </svg>
-    <div class="role-tip sketch sketch--rough" id="role-tip" role="tooltip" data-role-tip aria-hidden="true"></div>
   </div>
 </section>
 
@@ -553,7 +452,7 @@ button{font:inherit;color:inherit}
       <g class="ink">
         <!-- Axionic Labs: ResonatorLM, resonant fields instead of attention, pretrained on 4 B300 nodes -->
         <g data-hide="0.47">
-          <path class="is-accent" data-draw="0,0.04" d="M760 -400 C760 -160 580 40 580 166"/>
+          <path class="is-accent" data-draw="0,0.04" d="M760 -400 V0 C760 90 580 80 580 166"/>
           <g filter="url(#ink-rough)">
             <rect class="fill-paper2" data-draw="0.04,0.08" x="520" y="170" width="120" height="120" rx="8"/>
             <path class="is-thin is-mute" data-draw="0.08,0.11" d="M544 170 V290 M568 170 V290 M592 170 V290 M616 170 V290 M520 194 H640 M520 218 H640 M520 242 H640 M520 266 H640"/>
@@ -586,7 +485,7 @@ button{font:inherit;color:inherit}
         </g>
         <!-- LatentForce: a Qwen 7B VLM in production -->
         <g>
-          <path class="is-accent" data-draw="0.5,0.532" d="M760 -400 C760 -160 630 40 630 160"/>
+          <path class="is-accent" data-draw="0.5,0.532" d="M760 -400 V0 C760 90 630 70 630 160"/>
           <g filter="url(#ink-rough)">
             <path class="fill-paper2" data-draw="0.532,0.568" d="M522 162 L740 158 L744 468 L518 472 Z"/>
             <path class="is-thin" data-draw="0.568,0.614" d="M540 200 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 M540 236 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 M540 272 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 M540 308 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 M540 344 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 M540 380 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 M540 416 q12 -7 24 0 t24 0 t24 0 t24 0"/>
@@ -628,12 +527,12 @@ button{font:inherit;color:inherit}
           <g class="packets" data-packets data-at="0.682" data-paths="sp1"></g>
           <g class="packets" data-packets data-at="0.741" data-paths="sp2"></g>
         </g>
-        <path class="is-accent" data-draw="0.9,1" d="M600 692 C600 760 760 740 760 840 S760 1100 760 1500"/>
+        <path class="is-accent" data-draw="0.9,1" d="M600 692 C600 742 760 712 760 756 V1500"/>
       </g>
       <g class="cue" data-show="0.97" aria-hidden="true">
-        <path class="cue__flow" d="M600 692 C600 760 760 740 760 840 S760 1100 760 1500"/>
-        <g transform="translate(726 752)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
-        <text class="cue__label" x="758" y="780">keep scrolling</text>
+        <path class="cue__flow" d="M600 692 C600 742 760 712 760 756 V1500"/>
+        <g transform="translate(760 766)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
+        <text class="cue__label" x="790" y="792">keep scrolling</text>
       </g>
     </svg>
   </div>
@@ -654,7 +553,7 @@ button{font:inherit;color:inherit}
     </div>
     <svg class="scene__art" data-scene-art viewBox="0 0 1200 800" data-vb-desktop="0 0 1200 800" data-vb-mobile="500 60 700 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A graphics card with spinning fans, running after hours, feeds six sketched tiles, one per public model">
       <g class="ink">
-        <path class="is-accent" data-draw="0,0.05" d="M760 -400 C760 -160 840 0 840 118"/>
+        <path class="is-accent" data-draw="0,0.05" d="M760 -400 V0 C760 60 840 50 840 118"/>
         <!-- the GPU, running -->
         <g filter="url(#ink-rough)">
           <rect class="fill-paper" data-draw="0.05,0.12" x="700" y="118" width="280" height="110" rx="14"/>
@@ -747,12 +646,12 @@ button{font:inherit;color:inherit}
             <text class="hand" data-show="0.854" x="85" y="184" text-anchor="middle">GRPO on JEE</text>
           </g>
         </a>
-        <path class="is-accent" data-draw="0.87,1" d="M855 692 C855 750 760 750 760 840 S760 1100 760 1500"/>
+        <path class="is-accent" data-draw="0.87,1" d="M855 692 C855 740 760 715 760 756 V1500"/>
       </g>
       <g class="cue" data-show="0.97" aria-hidden="true">
-        <path class="cue__flow" d="M855 692 C855 750 760 750 760 840 S760 1100 760 1500"/>
-        <g transform="translate(806 742)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
-        <text class="cue__label" x="836" y="770">keep scrolling</text>
+        <path class="cue__flow" d="M855 692 C855 740 760 715 760 756 V1500"/>
+        <g transform="translate(760 766)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
+        <text class="cue__label" x="790" y="792">keep scrolling</text>
       </g>
     </svg>
   </div>
@@ -768,7 +667,7 @@ button{font:inherit;color:inherit}
     </div>
     <svg class="scene__art" data-scene-art viewBox="0 0 1200 800" data-vb-desktop="0 0 1200 800" data-vb-mobile="510 110 680 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A game controller with three game names, a winding road with map pins, and a compounding curve">
       <g class="ink">
-        <path class="is-accent" data-draw="0,0.06" d="M760 -400 C760 -160 650 40 650 220"/>
+        <path class="is-accent" data-draw="0,0.06" d="M760 -400 V0 C760 100 650 110 650 220"/>
         <g filter="url(#ink-rough)">
           <path class="fill-paper" data-draw="0.06,0.16" d="M580 220 C560 220 548 250 546 280 C544 310 556 330 572 330 C590 330 598 306 612 300 H688 C702 306 710 330 728 330 C744 330 756 310 754 280 C752 250 740 220 720 220 Z"/>
           <path class="is-thin" data-draw="0.16,0.19" d="M596 252 V276 M584 264 H608"/>
@@ -790,12 +689,12 @@ button{font:inherit;color:inherit}
         <circle class="fill-accent" data-show="0.58" cx="990" cy="196" r="4"/>
         <circle class="fill-accent" data-show="0.62" cx="1080" cy="126" r="4"/>
         <text class="hand" data-show="0.8" x="1025" y="702" text-anchor="middle">investing: let it compound</text>
-        <path class="is-accent" data-draw="0.88,1" d="M650 490 C650 600 740 640 740 760 S760 1100 760 1500"/>
+        <path class="is-accent" data-draw="0.88,1" d="M650 490 C650 590 760 600 760 680 V1500"/>
       </g>
       <g class="cue" data-show="0.97" aria-hidden="true">
-        <path class="cue__flow" d="M650 490 C650 600 740 640 740 760 S760 1100 760 1500"/>
-        <g transform="translate(722 660)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
-        <text class="cue__label" x="700" y="690" text-anchor="end">keep scrolling</text>
+        <path class="cue__flow" d="M650 490 C650 590 760 600 760 680 V1500"/>
+        <g transform="translate(760 712)"><path class="cue__arrow" d="M-12 -8 L0 5 L12 -8 M-12 4 L0 17 L12 4"/></g>
+        <text class="cue__label" x="735" y="740" text-anchor="end">keep scrolling</text>
       </g>
     </svg>
   </div>
@@ -814,7 +713,6 @@ button{font:inherit;color:inherit}
     </div>
   </div>
   <div class="finale__art" aria-hidden="true">
-    <button class="plane__bubble" type="button" data-ask-focus tabindex="-1">Ask me anything</button>
     <svg class="plane" viewBox="0 0 520 380">
       <path class="trail" d="M20 360 C90 300 40 220 140 220 S260 300 300 220 S330 150 360 140"/>
       <path class="body" d="M360 140 L500 60 L452 196 Z"/>
@@ -831,18 +729,6 @@ button{font:inherit;color:inherit}
   <nav class="footer__nav" aria-label="Pages"><a href="#top" aria-current="page">The whole story</a><a href="#path">Work path</a><a href="#work">Key work</a><a href="#open">Open source</a></nav>
   <div class="footer__meta"><span class="footer__links"><a href="https://x.com/RakshithRRao" target="_blank" rel="noopener">X</a>·<a href="https://www.linkedin.com/in/12rakshith-rao/" target="_blank" rel="noopener">LinkedIn</a>·<a href="https://huggingface.co/RakshithFury" target="_blank" rel="noopener">Hugging Face</a></span><span>© 2026 Rakshith R Rao</span></div>
 </footer>
-
-<!-- ask dock -->
-<div class="askdock" data-dock>
-  <button class="askdock__bubble" type="button" aria-expanded="false" aria-controls="dock-panel" data-dock-open>
-    <svg viewBox="0 0 126 80" aria-hidden="true"><path class="askdock__shape" pathLength="1" d="M14 10 C40 4 92 4 114 10 C122 13 124 22 123 34 C122 46 118 52 104 54 L96 56 L104 74 L82 57 C60 59 32 59 16 55 C6 52 3 44 3 32 C3 20 6 12 14 10 Z"/><text class="askdock__text" x="63" y="38" text-anchor="middle">ask me</text><path class="askdock__under" pathLength="1" d="M36 46 C50 49 70 49 88 45"/></svg>
-    <span class="visually-hidden">Ask me about my work</span>
-  </button>
-  <div class="askdock__panel" id="dock-panel" hidden>
-    <button class="askdock__close" type="button" data-dock-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="ask" data-ask id="ask-dock"></div>
-  </div>
-</div>
 
 <!-- pencil -->
 <svg class="penlayer" aria-hidden="true" focusable="false">
@@ -1069,130 +955,10 @@ const Rail = (() => {
   return { layout, update };
 })();
 
-/* ---------- work path: what I did at each stop ---------- */
-const ROLES = {
-  aryma: { when: 'Nov 2021 – Mar 2022', name: 'Aryma Labs', role: 'Data Science Intern', body: 'My first data-science job. I built marketing-mix models with regression and time series to show a client which parts of their marketing spend were paying off.', tags: ['marketing-mix models', 'regression', 'time series'] },
-  deloitte: { when: 'Jun 2022 – Oct 2023', name: 'Deloitte USI', role: 'DC Analyst', body: 'A detour through enterprise software. I was an SAP-PM consultant for a large oil & gas company, working with the client right through to go-live.', tags: ['SAP-PM', 'client go-live'] },
-  dysl: { when: 'Oct 2023 – May 2024', name: 'DYSL-AI × IISc', role: 'Research Associate', body: `Mandarin–Hindi speech translation with Prof. Prathosh A P at IISc. I worked on knowledge distillation, quantization and curriculum learning for ASR, and the distillation work became a paper: <a href="https://arxiv.org/abs/2405.08019" target="_blank" rel="noopener">AdaKD ↗</a>`, tags: ['paper', 'distillation', 'quantization', 'ASR'] },
-  isrl: { when: 'Apr 2024 – Apr 2025', name: 'India Speaks Research Labs', role: 'ML Engineer', body: 'I trained ASR and text-to-speech models, plus voice conversion, and built a Kaldi pipeline that makes studio audio sound like a phone call, so our ASR held up on real calls.', tags: ['ASR', 'TTS', 'voice conversion', 'Kaldi'] },
-  lf: { when: 'Apr 2025 – Apr 2026', name: 'LatentForce.ai', role: 'ML Engineer, founding team', body: 'I trained VLMs that read centuries-old Hindi documents with 30% better CER than Google Cloud Vision, Claude, GPT-4o and Mistral OCR, and ran a pretrained Qwen 7B VLM in production across 8 GPUs for 8 days, pulling only the fields each of 3 lakh images needed. I also post-trained models with GRPO and DAPO.', tags: ['VLMs', 'production', 'GRPO · DAPO', 'vLLM'] },
-  axionic: { when: 'Apr 2026 – now', name: 'Axionic Labs', role: 'Member of Technical Staff, AI', body: 'I work on ResonatorLM, a language model that uses resonant fields instead of attention. I pretrained a 4B-parameter version from scratch on four B300 nodes, and it already beats models its size on several benchmarks. <a href="https://axioniclabs.ai" target="_blank" rel="noopener">axioniclabs.ai ↗</a>', tags: ['pretraining', '4 × B300 nodes', 'new architecture'] }
-};
-const Stops = (() => {
-  const sec = $('#path'); if (!sec) return null;
-  const stage = $('[data-scene-stage]', sec), tip = $('[data-role-tip]', sec), badges = $$('[data-badge]', sec);
-  let cur = null, hideT = 0, lastPointer = 'mouse';
-  function place() {
-    if (!cur) return;
-    const sr = stage.getBoundingClientRect(), r = $('.hit', cur).getBoundingClientRect();
-    const tw = tip.offsetWidth, th = tip.offsetHeight;
-    const x = clamp(r.left + r.width / 2 - tw / 2 - sr.left, 12, sr.width - tw - 12);
-    const dock = $('.askdock__bubble'), dr = dock && dock.getBoundingClientRect();
-    const hitsDock = y => dr && dr.width && sr.left + x < dr.right && sr.left + x + tw > dr.left && sr.top + y < dr.bottom && sr.top + y + th > dr.top;
-    let y = r.bottom - sr.top + 6;
-    if (y + th > sr.height - 12 || hitsDock(y)) y = r.top - sr.top - th - 6;
-    tip.style.transform = '';
-    tip.style.left = x.toFixed(0) + 'px'; tip.style.top = Math.max(12, y).toFixed(0) + 'px';
-  }
-  function show(stop) {
-    clearTimeout(hideT);
-    const id = stop.dataset.role, R = ROLES[id];
-    if (cur !== stop) {
-      tip.innerHTML = `<p class="role-tip__when">${R.when}</p><p class="role-tip__name">${R.name}</p><p class="role-tip__role">${R.role}</p><p class="role-tip__body">${R.body}</p><p class="role-tip__tags">${R.tags.map(x => `<span>${x}</span>`).join('')}</p>`;
-      badges.forEach(b => b.classList.toggle('is-on', b.dataset.badge === id));
-      cur = stop;
-    }
-    place();
-    tip.classList.add('is-on'); tip.setAttribute('aria-hidden', 'false');
-  }
-  function hide(now) {
-    clearTimeout(hideT);
-    hideT = setTimeout(() => { tip.classList.remove('is-on'); tip.setAttribute('aria-hidden', 'true'); badges.forEach(b => b.classList.remove('is-on')); cur = null; }, now ? 0 : 180);
-  }
-  $$('.stop', sec).forEach(s => {
-    s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(s); });
-    s.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
-    s.addEventListener('pointerdown', e => { lastPointer = e.pointerType; });
-    s.addEventListener('focus', () => show(s));
-    s.addEventListener('blur', () => { if (!tip.matches(':hover')) hide(); });
-    s.addEventListener('click', e => {
-      if (e.target.closest('a')) return;
-      if (lastPointer !== 'mouse' && cur === s && tip.classList.contains('is-on')) hide(true); else show(s);
-    });
-    s.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(s); }
-      if (e.key === 'Escape') hide(true);
-    });
-  });
-  tip.addEventListener('pointerenter', () => clearTimeout(hideT));
-  tip.addEventListener('pointerleave', () => hide());
-  document.addEventListener('pointerdown', e => { if (cur && !e.target.closest('.stop, [data-role-tip]')) hide(true); });
-  addEventListener('scroll', () => { if (cur) { const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) hide(true); else place(); } }, { passive: true });
-  return { place };
-})();
-
 /* ---------- header goes quiet at the finale ---------- */
 const header = $('#header');
 const finale = $('#hi');
 new IntersectionObserver(es => es.forEach(e => header.classList.toggle('is-quiet', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' }).observe(finale);
-
-/* ---------- Ask Rakshith (answers only from this site) ---------- */
-const HF = 'https://huggingface.co/RakshithFury';
-const L = (href, t) => `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
-const KB = [
-  { k: ['who are you', 'about you', 'yourself', 'introduce', 'rakshith', 'who is'], a: `I’m Rakshith R Rao. I build language and speech models: pretraining, fine-tuning, quantizing and RL. Right now I’m a Member of Technical Staff (AI) at Axionic Labs, building ResonatorLM.` },
-  { k: [' now', 'current', 'working on', 'building', 'resonator', 'axionic', 'attention', 'b300', 'pretrain'], a: `At Axionic Labs I work on ResonatorLM, a language model that uses resonant fields instead of attention. I pretrained a 4B-parameter version from scratch on four B300 nodes, and it already beats models of its size on several benchmarks. ${L('https://axioniclabs.ai', 'axioniclabs.ai ↗')}` },
-  { k: ['maatu', 'kannada model', 'from zero', 'scratch', 'nanochat', 'tiny'], a: `Maatu is a tiny Kannada GPT I built from zero: 15M parameters and its own 4,864-token Kannada BPE. I pretrained it on 2B tokens in 1h 46m on one RTX 5070 Ti, then tuned it on about 1.2M conversations so it can chat in Kannada. ${L(HF + '/maatu-15M-ift', 'maatu-15M-ift ↗')}` },
-  { k: ['eka', 'quantiz', 'nvfp4', '4-bit', '4 bit', 'gib', 'memory', 'soket', 'mamba'], a: `I quantized Soket Labs’ EKA-1, a hybrid Mamba-2 + MoE model, to NVFP4 on a 16 GB consumer card: 49 GiB down to 18.2 GiB, 3× faster, and under 0.02 KL from BF16. ${L(HF + '/EKA-1-NVFP4', 'EKA-1-NVFP4 ↗')}` },
-  { k: ['latentforce', 'hindi', 'ocr', 'document', 'vlm', 'manuscript', 'cer', 'vision', 'old script', 'lakh', 'deploy', 'production', 'key work'], a: `At LatentForce.ai (founding team) I trained VLMs that read centuries-old Hindi documents with 30% better CER than Google Cloud Vision, Claude, GPT-4o and Mistral OCR, In production we ran a pretrained Qwen 7B VLM across 8 GPUs for 8 days, streaming 3 lakh images from S3 and querying only the fields each image needed (n of 52), with values and bounding boxes.` },
-  { k: ['speech', 'asr', 'tts', 'voice', 'india speaks', 'kaldi', 'audio', 'phone call'], a: `At India Speaks Research Labs I trained ASR and text-to-speech models, plus voice conversion, and built a Kaldi pipeline that makes studio audio sound like a phone call, so our ASR held up on real calls.` },
-  { k: ['whisper'], a: `whisper-small-hi-kn-en is Whisper Small tuned on Shrutilipi, IndicVoices-R and FLEURS English, with clips filtered by SNR and speaking rate so it holds up on noisy, fast speech. ${L(HF + '/whisper-small-hi-kn-en', 'model ↗')}` },
-  { k: ['paper', 'research', 'iisc', 'adakd', 'distill', 'prathosh', 'dysl', 'mandarin'], a: `At DYSL-AI × IISc I worked on Mandarin–Hindi speech translation with Prof. Prathosh A P: knowledge distillation, quantization and curriculum learning for ASR. The distillation work became a paper, ${L('https://arxiv.org/abs/2405.08019', 'AdaKD ↗')}.` },
-  { k: ['deloitte', 'sap', 'consult'], a: `Deloitte USI was a detour through enterprise software: I was an SAP-PM consultant for a large oil & gas company, working with the client right through to go-live.` },
-  { k: ['aryma', 'first job', 'marketing', 'start', 'began', 'intern'], a: `It started at Aryma Labs in late 2021: marketing-mix models, with regression and time series, to show a client which parts of their marketing spend were paying off.` },
-  { k: ['open source', 'models', 'hugging', ' hf', 'public', 'released', 'built on your own', 'side project'], a: `Eight public models on Hugging Face: three Maatu checkpoints, EKA-1-NVFP4, a Kanglish normalizer, an English → Kannada translator, Whisper for Indian speech and a GRPO experiment on JEE math. ${L(HF, 'huggingface.co/RakshithFury ↗')}` },
-  { k: ['kanglish', 'code-mixed', 'codemixed', 'normaliz', 'whatsapp'], a: `The Kanglish normalizer turns WhatsApp-style Kannada like “ivattu office ge baralla” into clean JSON: Kannada script, formal Kannada, an English translation and token-level language tags. QLoRA on Qwen3-4B, 22k examples, 2.5 h on a 5070 Ti. ${L(HF + '/qwen3-4b-codemixed-kan-en', 'model ↗')}` },
-  { k: ['translat', 'english to kannada', 'en-kn', 'accelerate', 'ddp', 'a100'], a: `Qwen2.5-7b-en-kn-translate is a LoRA fine-tune of Qwen2.5-7B-Instruct on 500k pairs (64.6M tokens), trained on 4 × A100 using DDP through Hugging Face Accelerate. 87% token accuracy. ${L(HF + '/Qwen2.5-7b-en-kn-translate', 'model ↗')}` },
-  { k: ['grpo', 'jee', 'math', ' rl', 'reinforcement', 'dapo', 'reward'], a: `RL shows up twice: GRPO and DAPO post-training at LatentForce.ai, and a public experiment, a GRPO-trained LoRA on Qwen3-4B for JEE-style math, built with Unsloth and TRL. ${L(HF + '/jee_math_qwen3_4b_test', 'model ↗')}` },
-  { k: ['tool', 'stack', 'skill', 'framework', 'pytorch', 'what do you use', 'language do you'], a: `Mostly Python and PyTorch with Transformers, PEFT, Unsloth and TRL; DDP and Accelerate to scale; vLLM, AWQ and NVFP4 for inference; plus Docker and a bit of Kubernetes.` },
-  { k: ['game', 'gaming', 'hobby', 'hobbies', 'free time', 'travel', 'invest', 'weekend', 'red dead', 'hogwarts', 'far cry', 'fun'], a: `Off the clock: big, story-heavy open worlds (Red Dead Redemption 2, Hogwarts Legacy, Far Cry 5), travelling, and reading about how businesses and markets actually work.` },
-  { k: ['contact', 'reach', 'email', 'hire', 'talk', 'linkedin', 'twitter', ' x ', 'dm', 'message', 'connect'], a: `The easiest ways to reach me are ${L('https://x.com/RakshithRRao', 'X')} and ${L('https://www.linkedin.com/in/12rakshith-rao/', 'LinkedIn')}. My models live on ${L(HF, 'Hugging Face')}.` },
-  { k: ['open to', 'new role', 'job', 'looking'], a: `I’m building ResonatorLM at Axionic Labs right now. If you want to talk models or GPUs, ${L('https://www.linkedin.com/in/12rakshith-rao/', 'LinkedIn')} or ${L('https://x.com/RakshithRRao', 'X')} is the way.` }
-];
-const FALLBACK = `I only know what’s on this site, and I couldn’t find that here. Try asking about my work, my models, or how to reach me.`;
-const CHIPS = ['Who are you?', 'What are you building now?', 'What’s Maatu?', 'Where are your models?'];
-function answer(q) {
-  const s = ' ' + q.toLowerCase().replace(/[’']/g, '\'') + ' ';
-  let best = null, score = 0;
-  for (const e of KB) { let sc = 0; for (const k of e.k) if (s.includes(k)) sc += k.trim().length; if (sc > score) { score = sc; best = e; } }
-  return best ? best.a : FALLBACK;
-}
-function mountAsk(el) {
-  const id = el.id + '-q';
-  el.innerHTML = `<header><h3 class="ask__title">Ask Rakshith</h3><p class="ask__sub">Answers come only from this site.</p></header>
-    <div class="ask__log" aria-live="polite"><p class="ask-msg">Hi! Ask me about my work, my models, or how to reach me.</p></div>
-    <div class="ask__chips">${CHIPS.map(c => `<button type="button" class="ask__chip">${c}</button>`).join('')}</div>
-    <form class="ask__form"><label class="visually-hidden" for="${id}">Your question</label><input class="ask__input" id="${id}" autocomplete="off" placeholder="Ask about my work…" maxlength="200"><button class="ask__send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>`;
-  const log = $('.ask__log', el), input = $('.ask__input', el);
-  const ask = q => {
-    q = q.trim(); if (!q) return;
-    const me = document.createElement('p'); me.className = 'ask-msg ask-msg--me'; me.textContent = q; log.appendChild(me);
-    const typing = document.createElement('p'); typing.className = 'ask-msg ask-msg--typing'; typing.innerHTML = '<span></span><span></span><span></span>'; log.appendChild(typing);
-    log.scrollTop = log.scrollHeight;
-    setTimeout(() => { const a = document.createElement('p'); a.className = 'ask-msg'; a.innerHTML = answer(q); typing.replaceWith(a); log.scrollTop = log.scrollHeight; }, reduced ? 0 : 650);
-  };
-  $$('.ask__chip', el).forEach(b => b.addEventListener('click', () => ask(b.textContent)));
-  $('.ask__form', el).addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
-  return { input };
-}
-$$('[data-ask]').forEach(mountAsk);
-const dock = $('[data-dock]'), dockPanel = $('#dock-panel'), dockOpen = $('[data-dock-open]');
-function openDock() { dock.classList.add('is-open'); dockPanel.hidden = false; dockOpen.setAttribute('aria-expanded', 'true'); setTimeout(() => $('.ask__input', dockPanel).focus({ preventScroll: true }), 60); }
-function closeDock() { dock.classList.remove('is-open'); dockPanel.hidden = true; dockOpen.setAttribute('aria-expanded', 'false'); }
-dockOpen.addEventListener('click', openDock);
-$('[data-dock-close]').addEventListener('click', closeDock);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dockPanel.hidden) closeDock(); });
-$$('[data-ask-focus]').forEach(b => b.addEventListener('click', openDock));
 
 /* ---------- main loop ---------- */
 function frameLoop(now) {
@@ -1204,7 +970,7 @@ function frameLoop(now) {
   Rail.update(vh);
   requestAnimationFrame(frameLoop);
 }
-function relayout() { scenes.forEach(s => s.fit()); Rail.layout(); if (Stops) Stops.place(); }
+function relayout() { scenes.forEach(s => s.fit()); Rail.layout(); }
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });
 mobileMq.addEventListener('change', relayout);
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(relayout);
