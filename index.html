@@ -122,6 +122,9 @@ button{font:inherit;color:inherit}
 .label b{font-weight:500;color:var(--jac)}
 .title{margin-top:1rem;font-family:var(--font-display);font-weight:700;color:var(--ink);text-wrap:balance}
 .title--h1{font-size:var(--step-2);letter-spacing:-.05em;line-height:.95}
+/* the name stays on one line: it scales to the hero column */
+#top .scene__copy{container-type:inline-size;width:100%}
+.title--name{white-space:nowrap;font-size:min(var(--step-2),15cqi)}
 .title--h2{font-size:var(--step-1);letter-spacing:-.04em;line-height:1.04}
 .accent{color:var(--jac)}
 .body{max-width:34rem;margin-top:1.1rem;color:var(--ink-2);text-wrap:pretty}
@@ -320,7 +323,7 @@ button{font:inherit;color:inherit}
   <div class="scene__stage" data-scene-stage>
     <div class="scene__copy">
       <p class="label reveal">Engineer · Model Builder · Deep Diver</p>
-      <h1 class="title title--h1 reveal">Rakshith<br>R Rao</h1>
+      <h1 class="title title--h1 title--name reveal">Rakshith R Rao</h1>
       <p class="body reveal">I work with AI models end to end: I pretrain them, fine-tune them, quantize them and deploy them, with whatever tools the job calls for. Right now I’m building ResonatorLM at Axionic Labs. Away from models, I’m hooked on theoretical physics and astronomy.</p>
       <div class="btns reveal">
         <a class="act act--solid" href="https://x.com/RakshithRRao" target="_blank" rel="noopener"><svg class="act__icon" aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
